@@ -78,8 +78,8 @@ def lint_registration(path, problems):
     if path.name == "index.md":
         return
     in_docs = path.relative_to(ROOT / "src").as_posix()
-    if in_docs not in (ROOT / "mkdocs.yml").read_text(encoding="utf-8"):
-        problems.append((0, f"missing from the `nav:` of mkdocs.yml ({in_docs})"))
+    if in_docs not in (ROOT / "zensical.toml").read_text(encoding="utf-8"):
+        problems.append((0, f"missing from the `nav` of zensical.toml ({in_docs})"))
     in_cook = path.relative_to(COOK).as_posix()
     if f"]({in_cook})" not in (COOK / "index.md").read_text(encoding="utf-8"):
         problems.append((0, f"no card linking `{in_cook}` in src/docs/cook/index.md"))

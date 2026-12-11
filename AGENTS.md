@@ -4,30 +4,30 @@
 
 ```shell
 pip install -r requirements.txt
-mkdocs serve -a "0.0.0.0:8080"
-mkdocs build --strict -f mkdocs.yml -d site
+PYTHONPATH=. zensical serve -a "0.0.0.0:8080"
+scripts/build.sh            # zensical build --strict, into site/ (or: scripts/build.sh <dir>)
 
 # Or with Docker (serves on port 8181)
 docker build -t almanach . && docker run --rm -p 8181:8181 almanach
 ```
 
-There are no tests: `mkdocs build --strict` is the gate, run by CI (`.github/workflows/ci.yml`) on every PR and on `master`, along with a `docker build`. Do not add `-q` to it: it hides the warnings that `--strict` turns into failures.
+There are no tests: `scripts/build.sh` (`zensical build --strict`) is the gate, run by CI (`.github/workflows/ci.yml`) on every PR and on `master`, along with a `docker build`. Build through the script: `PYTHONPATH=.` lets the config import `extensions/recipes.py`, and Zensical can only write `site/` and `.cache/` inside the project, so the script copies the result when given another directory. `--strict` only checks what Zensical reports (broken links, config): it says nothing about the rendering, so compare the HTML or look at the pages after a Zensical upgrade.
 
-`python3 -I .claude/hooks/lint-recipe.py <files>` checks the mechanical recipe rules below (ligatures, spoon abbreviations, units, special characters, table shape, nav and index registration). Claude Code runs it after each edit of a cooking page and `mkdocs build --strict` when it stops (`.claude/settings.json`); the `add-recipe` skill and the `recipe-reviewer` agent cover the rest of the recipe workflow.
+`python3 -I .claude/hooks/lint-recipe.py <files>` checks the mechanical recipe rules below (ligatures, spoon abbreviations, units, special characters, table shape, nav and index registration). Claude Code runs it after each edit of a cooking page and `scripts/build.sh` when it stops (`.claude/settings.json`); the `add-recipe` skill and the `recipe-reviewer` agent cover the rest of the recipe workflow.
 
 ## Architecture
 
-This is a **Material for MkDocs** documentation site ("Compute & Cook") serving three sections:
+This is a **[Zensical](https://zensical.org)** documentation site ("Compute & Cook"; Zensical is the successor of Material for MkDocs, in its `classic` variant: the Material look and `md-*` classes) serving three sections:
 
 - **Computers** (`src/docs/compute/`) — Technical cheatsheets written in **English**
 - **Cooking** (`src/docs/cook/`) — Recipes written in **French**
 - **Lectures** (`src/docs/books/`) — A single page in **French**: a "À lire" table, then one table per year of books read (most recent first). A finished book moves from "À lire" to its year's table
 
-Content lives under `src/` (configured via `docs_dir: src` in `mkdocs.yml`). The site navigation is manually defined in `mkdocs.yml` under `nav:` — new pages must be added there to appear.
+Content lives under `src/` (configured via `docs_dir` in `zensical.toml`). The site navigation is manually defined in `zensical.toml` under `nav` — new pages must be added there to appear.
 
 Custom theming uses glassmorphism-style CSS in `src/assets/css/` (backdrop blur, transparent overlays). Fonts are self-hosted under `src/assets/fonts/`.
 
-Theme overrides live in `overrides/` (`custom_dir`): pages under `src/docs/cook/` get a French interface and `<html lang="fr">` through `src/docs/cook/.meta.yml` (`locale: fr`), the rest stays in English. `hooks/recipes.py` marks up recipe pages at build time; `src/assets/js/` holds the small client scripts (language sync on instant navigation, ingredient checklist).
+Theme overrides live in `overrides/` (`custom_dir`): pages under `src/docs/cook/` get a French interface and `<html lang="fr">` through `src/docs/cook/.meta.yml` (`locale: fr`), the rest stays in English. `extensions/recipes.py`, a Markdown extension (Zensical runs no MkDocs hooks), marks up recipe pages at build time; `src/assets/js/` holds the small client scripts (language sync on instant navigation, ingredient checklist).
 
 ## Conventions
 
@@ -38,7 +38,7 @@ Compute docs are in English. Cooking docs are in French. **Always write in the s
 ### Adding a new page
 
 1. Create the markdown file in the appropriate `src/docs/` subdirectory
-2. Add the page to the `nav:` section in `mkdocs.yml` — it won't appear in navigation otherwise. Keep each group sorted alphabetically
+2. Add the page to the `nav` of `zensical.toml` — it won't appear in navigation otherwise. Keep each group sorted alphabetically
 3. Add it to its section's index page: a card in `src/docs/cook/index.md` (title link plus a one-line summary) or a line in the alphabetical list of `src/docs/compute/index.md`
 
 ### Recipe format
@@ -47,7 +47,7 @@ All recipes follow this format (reference: `src/docs/cook/focaccia.md`):
 
 1. Frontmatter with a one-sentence French `description`
 2. `# Title`, then one line with servings and times, in this order: `Pour 4 personnes. Préparation : 20 min. Repos : 30 min. Cuisson : 25 min à 180 °C.` Only include what is known — never invent servings or durations
-   `hooks/recipes.py` turns this line into chips at build time: keep it a single paragraph right before `## Ingrédients`, sentences separated by `. `, labels written `Label : valeur`
+   `extensions/recipes.py` turns this line into chips at build time: keep it a single paragraph right before `## Ingrédients`, sentences separated by `. `, labels written `Label : valeur`
 3. `## Ingrédients`: a `| Ingrédient | Quantité | Remarque |` table (`|---|---|---|`, no column padding), with bold rows (`| **Pâte** | | |`) to group ingredients
 4. `## Étapes`: numbered list starting at 1, each step opening with a bold title (`1. **Préchauffer le four** à 200 °C.` or `2. **Former la pâte :** …`)
 5. Optional `!!! tip` admonition for storage, equipment, substitutions or variants
@@ -89,7 +89,7 @@ The site enables several PyMdown extensions — use them freely:
 - Content tabs (`=== "Tab 1"`)
 - Code annotations, inline code highlighting
 - Task lists, definition lists, keyboard keys (`++ctrl+c++`)
-- Attribute lists and `md_in_html` for embedding HTML with Material Design classes
+- Attribute lists and `md_in_html` for embedding HTML with Material Design (`md-*`) classes
 
 ### Formatting
 
@@ -97,8 +97,8 @@ Per `.editorconfig`: UTF-8, LF line endings, trailing whitespace trimmed, 4-spac
 
 ### Deployment
 
-This repo does not deploy itself. It is a submodule of [pfrayer/pateenchroot](https://github.com/pfrayer/pateenchroot): once `master` is green here, the `deploy` job of CI dispatches `sync-submodules.yml` there (secret `PATEENCHROOT_DISPATCH_TOKEN`), which pushes the new `almanach` pointer to its `master`; its CI builds the site, tests the whole stack and deploys to the VPS, within minutes. A red pateenchroot CI deploys nothing and notifies.
+This repo does not deploy itself. It is a submodule of [pfrayer/pateenchroot](https://github.com/pfrayer/pateenchroot): once `master` is green here, the `deploy` job of CI dispatches `sync-submodules.yml` there (secret `PATEENCHROOT_DISPATCH_TOKEN`), which pushes the new `almanach` pointer to its `master`; its CI builds the site (`scripts/build.sh /site` in this repo's image), tests the whole stack and deploys to the VPS, within minutes. A red pateenchroot CI deploys nothing and notifies.
 
 ### Dependencies
 
-Renovate (`config:recommended`; GitHub Actions pinned by digest, Docker images by version tag only) opens PRs for every update, majors included, early on Mondays (Paris time): one `mkdocs` PR for all the pip packages, majors included, so they move together, and one for the GitHub Actions; nothing is automerged, CI must be green before merging. Bump related packages together when one requires the other (e.g. `mkdocs-material` and `pymdown-extensions`); each merge here ends up as a deploy, which is why updates are grouped.
+Renovate (`config:recommended`; GitHub Actions pinned by digest, Docker images by version tag only) opens PRs for every update, majors included, early on Mondays (Paris time): one `zensical` PR for the pip packages, majors included, and one for the GitHub Actions; nothing is automerged, CI must be green before merging, and each merge here ends up as a deploy, which is why updates are grouped. Zensical is still pre-1.0: a minor bump can change the rendering without failing `--strict`, so check the pages (recipe chips, ingredient checklist, search, French interface) before merging one.

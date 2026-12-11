@@ -5,8 +5,8 @@
 $ pip install -r requirements.txt
 
 # Run locally
-$ mkdocs serve -a "0.0.0.0:8080"
+$ PYTHONPATH=. zensical serve -a "0.0.0.0:8080"
 
-# Build static website
-$ mkdocs build --strict -f mkdocs.yml -d site
+# Build static website (into site/)
+$ scripts/build.sh
 ```

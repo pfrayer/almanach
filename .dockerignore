@@ -1,0 +1,6 @@
+.git
+.cache/
+site/
+venv/
+.playwright-mcp/
+.impeccable/
