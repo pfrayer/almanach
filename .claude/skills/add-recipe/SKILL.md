@@ -33,7 +33,7 @@ is the reference page. This skill is the workflow around them.
 
 ## 3. Register it
 
-1. `mkdocs.yml` → `nav:` → `Cooking 🇫🇷` → `Sucré`, `Salé` or `Bases`, at its
+1. `zensical.toml` → `nav` → `Cooking 🇫🇷` → `Sucré`, `Salé` or `Bases`, at its
    alphabetical place.
 2. `src/docs/cook/index.md` → a card in the same section, at its alphabetical
    place: `-   [**Title**](path.md)` then a blank line and a one-line summary
@@ -46,7 +46,8 @@ is the reference page. This skill is the workflow around them.
   `python3 -I .claude/hooks/lint-recipe.py src/docs/cook/<path>.md`.
 - Ask the `recipe-reviewer` agent to review the new page (rules a script
   cannot check).
-- `mkdocs build --strict` must pass (the Stop hook runs it; it is the CI gate).
+- `scripts/build.sh` (`zensical build --strict`) must pass (the Stop hook runs
+  it; it is the CI gate).
 
 ## 5. Commit
 

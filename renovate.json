@@ -8,11 +8,11 @@
   "timezone": "Europe/Paris",
   "packageRules": [
     {
-      "description": "Every merge ends up deployed (pateenchroot bumps the submodule), and mkdocs-material and pymdown-extensions must move together: one PR for the whole mkdocs stack, majors included",
+      "description": "Every merge ends up deployed (pateenchroot bumps the submodule): one PR for the pip packages (zensical), majors included",
       "matchManagers": [
         "pip_requirements"
       ],
-      "groupName": "mkdocs",
+      "groupName": "zensical",
       "separateMajorMinor": false
     },
     {

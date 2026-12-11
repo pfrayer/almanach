@@ -4,3 +4,4 @@ venv/
 .deploy-cmd
 __pycache__/
 .impeccable/
+.cache/

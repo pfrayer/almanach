@@ -10,30 +10,6 @@
     --md-code-bg-color--lighter: hsla(0, 0%, 100%, 0.6);
   }
 
-  [data-md-color-scheme="default"] .md-search__inner {
-    --md-default-fg-color--light: gray;
-    --md-default-fg-color--lighter: black;
-    --md-default-bg-color: hsla(0, 0%, 100%, 0.9);
-  }
-
-  [data-md-color-scheme="default"] .md-search__inner .md-search__input {
-    color: var(--md-default-fg-color--light);
-  }
-
-  [data-md-toggle="search"]:not(:checked) ~ .md-header .md-search__form::after {
-    position: absolute;
-    top: 0.3rem;
-    right: 0.3rem;
-    display: block;
-    padding: 0.1rem 0.4rem;
-    color: var(--md-default-fg-color--lighter);
-    font-weight: bold;
-    font-size: 0.8rem;
-    border: 0.05rem solid var(--md-default-fg-color--lighter);
-    border-radius: 0.1rem;
-    content: "/";
-  }
-
   .md-typeset__table {
     width: 100%;
   }
@@ -103,12 +79,6 @@
     -webkit-backdrop-filter: blur(16px);
   }
 
-  .md-header:has(.md-search-result__item),
-  .md-header:has(.md-search__input.focus-visible) {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-  }
-
   .md-footer-meta {
     background-color: transparent;
   }
@@ -166,11 +136,6 @@
     .md-nav--primary .md-nav__title {
       backdrop-filter: blur(16px);
     }
-  }
-
-  .md-search__scrollwrap {
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
   }
 
   /* Line numbers and file names sit on the dark code background: light

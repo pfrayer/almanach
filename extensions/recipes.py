@@ -1,16 +1,27 @@
-"""MkDocs hook: mark up recipe pages at build time.
+"""Markdown extension: mark up recipe pages.
 
-Recipes follow the format in AGENTS.md. This hook turns that convention into
-markup the theme can style, so nothing depends on JavaScript or shifts on load:
+Recipes follow the format in AGENTS.md. This extension turns that convention
+into markup the theme can style, so nothing depends on JavaScript or shifts on
+load:
 
 - the servings/times paragraph right before "Ingrédients" becomes a list of
   facts ("Pour 6 personnes", "Cuisson : 25 min à 180 °C"…);
 - the ingredients table gets `data-ingredients` (an attribute, not a class:
-  Material only styles `table:not([class])`);
+  the theme only styles `table:not([class])`);
 - group rows (`| **Pâte** | | |`) get the `ingredients__group` class.
+
+It runs on every page (an extension does not know which page it renders), so
+the patterns only match the recipe structure: a paragraph followed by an
+"Ingrédients" heading, a table whose first header is "Ingrédient".
+
+Loaded from the config as `extensions.recipes`: the build runs from the repo
+root, which must be importable (`PYTHONPATH=.`).
 """
 
 import re
+
+from markdown import Extension
+from markdown.postprocessors import Postprocessor
 
 FACTS = re.compile(
     r"<p>((?:(?!</p>).)*)</p>(\s*<h[23] id=\"ingredients[^\"]*\")", re.DOTALL
@@ -43,9 +54,18 @@ def _facts(match):
     return f'<ul class="recipe-facts">{items}</ul>{heading}'
 
 
-def on_page_content(html, page, **kwargs):
-    if not page.file.src_uri.startswith("docs/cook/"):
-        return html
-    html = FACTS.sub(_facts, html)
-    html = TABLE.sub(r"<table data-ingredients>\1", html)
-    return GROUP_ROW.sub(r'<tr class="ingredients__group">\1', html)
+class RecipePostprocessor(Postprocessor):
+    def run(self, text):
+        text = FACTS.sub(_facts, text)
+        text = TABLE.sub(r"<table data-ingredients>\1", text)
+        return GROUP_ROW.sub(r'<tr class="ingredients__group">\1', text)
+
+
+class RecipeExtension(Extension):
+    def extendMarkdown(self, md):
+        # after the built-in postprocessors (raw HTML at 30, entities at 20)
+        md.postprocessors.register(RecipePostprocessor(md), "recipes", 5)
+
+
+def makeExtension(**kwargs):
+    return RecipeExtension(**kwargs)
