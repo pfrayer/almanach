@@ -41,6 +41,10 @@ hide:
 
     La recette de famille, ultra moelleuse après une nuit au frigo.
 
+-   [**Pavlova aux clémentines**](pavlova_clementines.md)
+
+    Meringue croustillante, chantilly mascarpone et clémentines rôties à la vanille.
+
 -   [**Tiramisu**](tiramisu.md)
 
     Le classique italien au mascarpone.
