@@ -67,6 +67,10 @@ hide:
 
     Sans pétrissage, levée au frigo, beurre à l'ail.
 
+-   [**Huile pimentée ail et cacahuète**](huile_pimentee.md)
+
+    Ail croustillant, cacahuètes et épices grillées.
+
 -   [**Moussaka**](moussaka.md)
 
     Aubergines, viande épicée et béchamel à l'ossau-iraty.
