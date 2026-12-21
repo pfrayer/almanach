@@ -1,13 +1,13 @@
 ---
 title: Recettes
-description: "Toutes les recettes du site : sucré, salé et pâtes de base."
+description: "Toutes les recettes du site : sucré, salé, bases et condiments."
 hide:
   - toc
 ---
 
 # Recettes
 
-[Sucré](#sucre) · [Salé](#sale) · [Bases](#bases)
+[Sucré](#sucre) · [Salé](#sale) · [Bases et condiments](#bases-et-condiments)
 
 ## Sucré
 
@@ -67,10 +67,6 @@ hide:
 
     Sans pétrissage, levée au frigo, beurre à l'ail.
 
--   [**Huile pimentée ail et cacahuète**](huile_pimentee.md)
-
-    Ail croustillant, cacahuètes et épices grillées.
-
 -   [**Moussaka**](moussaka.md)
 
     Aubergines, viande épicée et béchamel à l'ossau-iraty.
@@ -101,9 +97,13 @@ hide:
 
 </div>
 
-## Bases
+## Bases et condiments
 
 <div class="grid cards" markdown>
+
+-   [**Huile pimentée ail et cacahuète**](huile_pimentee.md)
+
+    Ail croustillant, cacahuètes et épices grillées.
 
 -   [**Pâte brisée**](pates/brisee.md)
 
