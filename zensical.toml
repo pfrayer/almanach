@@ -84,6 +84,7 @@ nav = [
       { "Flan pâtissier" = "docs/cook/flan.md" },
       { "Granola" = "docs/cook/granola.md" },
       { "Madeleines" = "docs/cook/madeleines.md" },
+      { "Pavlova aux clémentines" = "docs/cook/pavlova_clementines.md" },
       { "Tiramisu" = "docs/cook/tiramisu.md" },
     ] },
     { "Salé" = [
