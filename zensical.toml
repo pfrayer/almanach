@@ -91,7 +91,6 @@ nav = [
       { "Aubergines teriyaki" = "docs/cook/aubergine_roties.md" },
       { "Carbonade flamande" = "docs/cook/carbonade_flamande.md" },
       { "Focaccia" = "docs/cook/focaccia.md" },
-      { "Huile pimentée ail et cacahuète" = "docs/cook/huile_pimentee.md" },
       { "Moussaka" = "docs/cook/moussaka.md" },
       { "Pad see ew" = "docs/cook/pad_see_ew.md" },
       { "Polenta fromagère" = "docs/cook/polenta_fromagere.md" },
@@ -100,7 +99,8 @@ nav = [
       { "Tarte tomate moutarde" = "docs/cook/tarte_tomate_moutarde.md" },
       { "Tartiflette et croziflette" = "docs/cook/tartiflette.md" },
     ] },
-    { "Bases" = [
+    { "Bases et condiments" = [
+      { "Huile pimentée ail et cacahuète" = "docs/cook/huile_pimentee.md" },
       { "Pâte brisée" = "docs/cook/pates/brisee.md" },
       { "Pâte feuilletée" = "docs/cook/pates/feuilletee.md" },
       { "Pâte sablée" = "docs/cook/pates/sablee.md" },
