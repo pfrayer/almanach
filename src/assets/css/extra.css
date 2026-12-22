@@ -493,18 +493,17 @@
     outline-offset: -2px;
   }
 
-  /* Hint and "Tout décocher", above each ingredients table. */
+  /* Hint, "Tout décocher" and "Copier la liste", above each ingredients table. */
   .ingredients-bar {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
+    align-items: center;
     gap: 0.4rem 1rem;
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.6rem;
   }
 
   .md-typeset .ingredients-bar__hint {
-    margin: 0;
+    margin: 0 auto 0 0;
     color: var(--md-default-fg-color--light);
     font-size: 0.7rem;
   }
@@ -520,9 +519,114 @@
     cursor: pointer;
   }
 
+  /* Frosted pill, filled with the tick box orange on hover and once copied. */
+  .ingredients-bar__copy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 1.8rem;
+    padding: 0.3rem 0.9rem;
+    border: 0.05rem solid hsla(0, 0%, 100%, 0.7);
+    border-radius: 2rem;
+    background-color: hsla(0, 0%, 100%, 0.5);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 0.1rem 0.4rem hsla(0, 0%, 0%, 0.12);
+    color: var(--md-default-fg-color);
+    font: inherit;
+    font-size: 0.7rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, transform 0.1s;
+  }
+
+  .ingredients-bar__copy[data-state="copied"] {
+    border-color: var(--md-typeset-a-color);
+    background-color: var(--md-typeset-a-color);
+  }
+
+  @media (hover: hover) {
+    .ingredients-bar__copy:hover:enabled {
+      border-color: var(--md-typeset-a-color);
+      background-color: var(--md-typeset-a-color);
+    }
+
+    .ingredients-bar__copy:hover:enabled .ingredients-bar__icon {
+      stroke: currentColor;
+    }
+  }
+
+  .ingredients-bar__copy:active:enabled {
+    transform: scale(0.96);
+  }
+
+  .ingredients-bar__copy:focus-visible {
+    outline: 2px solid var(--md-default-fg-color);
+    outline-offset: 2px;
+  }
+
+  .ingredients-bar__copy:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  .ingredients-bar__icon {
+    width: 0.9rem;
+    height: 0.9rem;
+    fill: none;
+    stroke: var(--md-typeset-a-color);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ingredients-bar__copy[data-state="copied"] .ingredients-bar__icon {
+    stroke: currentColor;
+    stroke-width: 3;
+  }
+
+  .ingredients-bar__check,
+  .ingredients-bar__copy[data-state="copied"] .ingredients-bar__clipboard {
+    display: none;
+  }
+
+  .ingredients-bar__copy[data-state="copied"] .ingredients-bar__check {
+    display: inline;
+  }
+
+  /* Label and status share one cell. */
+  .ingredients-bar__text {
+    display: grid;
+  }
+
+  .ingredients-bar__text > span {
+    grid-area: 1 / 1;
+  }
+
+  .ingredients-bar__copy:is([data-state="copied"], [data-state="failed"]) .ingredients-bar__label {
+    visibility: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ingredients-bar__copy {
+      transition: none;
+    }
+
+    .ingredients-bar__copy:active:enabled {
+      transform: none;
+    }
+  }
+
   /* Phones: two columns. The note moves under the ingredient name, the
      quantity stays right-aligned, and each row is a comfortable tap target. */
   @media screen and (max-width: 44.9375em) {
+    .ingredients-bar__copy {
+      flex-basis: 100%;
+      min-height: 2.2rem;
+    }
+
     .md-typeset table[data-ingredients],
     .md-typeset table[data-ingredients] tbody {
       display: block;
